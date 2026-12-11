@@ -1,0 +1,67 @@
+/* Forge — design tokens.
+   Direction: a plant control room at night. Graphite panels, amber instrument light,
+   one signal colour per life area. Dark by intent: this is opened in the evening after a shift.
+   Type: Bahnschrift (the DIN-style face on engineering drawings and panel labels) for display,
+   Cascadia Mono for readouts. Both ship with Windows, so nothing is fetched from the network. */
+:root {
+  color-scheme: dark;
+  --color-bg: oklch(16% 0.012 255);
+  --color-bg-grid: oklch(21% 0.014 255);
+  --color-panel: oklch(21.5% 0.015 255);
+  --color-panel-raised: oklch(26% 0.017 255);
+  --color-line: oklch(34% 0.02 255);
+  --color-line-strong: oklch(46% 0.025 255);
+  --color-text: oklch(94% 0.012 90);
+  --color-muted: oklch(74% 0.018 255);
+  --color-accent: oklch(81% 0.155 78);
+  --color-accent-ink: oklch(20% 0.04 78);
+  --color-danger: oklch(72% 0.17 28);
+
+  --color-health: oklch(80% 0.15 152);
+  --color-family: oklch(78% 0.12 12);
+  --color-craft: oklch(81% 0.155 78);
+  --color-confidence: oklch(77% 0.12 300);
+  --color-wealth: oklch(80% 0.1 205);
+
+  --font-display: 'Bahnschrift', 'Barlow Semi Condensed', 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', 'JetBrains Mono', 'Cascadia Code', Consolas, 'SF Mono', monospace;
+
+  --text-micro: 0.72rem;
+  --text-small: 0.85rem;
+  --text-base: clamp(0.97rem, 0.94rem + 0.15vw, 1.05rem);
+  --text-lead: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+  --text-title: clamp(1.35rem, 1.15rem + 0.9vw, 1.9rem);
+  --text-mark: clamp(1.9rem, 1.4rem + 2.4vw, 3.4rem);
+  --text-readout: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+
+  --radius-tight: 2px;
+  --radius-panel: 6px;
+  --radius-pill: 999px;
+
+  --shadow-panel: 0 1px 0 oklch(100% 0 0 / 0.05) inset, 0 18px 40px -24px oklch(0% 0 0 / 0.8);
+  --shadow-lift: 0 10px 24px -14px oklch(0% 0 0 / 0.9);
+  --glow-area: 0 0 0 1px var(--area), 0 0 22px -6px var(--area);
+
+  --duration-fast: 140ms;
+  --duration-normal: 280ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --measure: 62ch;
+  --page-width: 78rem;
+}
+
+[data-area='health'] { --area: var(--color-health); }
+[data-area='family'] { --area: var(--color-family); }
+[data-area='craft'] { --area: var(--color-craft); }
+[data-area='confidence'] { --area: var(--color-confidence); }
+[data-area='wealth'] { --area: var(--color-wealth); }

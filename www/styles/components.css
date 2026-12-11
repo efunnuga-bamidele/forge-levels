@@ -1,0 +1,353 @@
+/* Forge — panels, gauges, buttons, fields and records. */
+.panel {
+  position: relative;
+  padding: var(--space-5);
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+/* A coloured index tab on panels that belong to one life area. */
+.panel[data-area]::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: var(--space-5);
+  width: 3px;
+  height: 2.2rem;
+  background: var(--area);
+}
+
+.panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.panel__title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 600;
+  font-stretch: 87%;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.panel__aside,
+.tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.tag {
+  color: var(--area);
+}
+
+.panel__lede {
+  max-width: var(--measure);
+  margin-bottom: var(--space-5);
+  color: var(--color-muted);
+}
+
+.empty {
+  padding: var(--space-5);
+  color: var(--color-muted);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-tight);
+}
+
+/* Gauge */
+.gauge {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.gauge__dial {
+  width: min(100%, 11rem);
+  overflow: visible;
+}
+
+.gauge__track,
+.gauge__value {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: butt;
+}
+
+.gauge__track {
+  stroke: var(--color-line);
+  stroke-dasharray: 2 3;
+}
+
+.gauge__value {
+  stroke: var(--area);
+  filter: drop-shadow(0 0 5px var(--area));
+}
+
+.gauge__level {
+  margin-top: -2.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-readout);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.gauge__level-label {
+  margin-right: var(--space-1);
+  font-size: var(--text-micro);
+  letter-spacing: 0.1em;
+  color: var(--color-muted);
+}
+
+.gauge__caption {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin-top: var(--space-3);
+  text-align: center;
+}
+
+.gauge__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.gauge__rank {
+  font-size: var(--text-small);
+  color: var(--area);
+}
+
+.gauge__next {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-muted);
+}
+
+/* Readout */
+.readout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.readout--wide {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.readout dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.readout dd {
+  font-family: var(--font-mono);
+  font-size: var(--text-lead);
+  font-weight: 600;
+}
+
+/* Pips */
+.pips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.pips__dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-tight);
+  transform: rotate(45deg);
+}
+
+.pips__dot[data-state='done'],
+.pips__dot[data-state='extra'] {
+  background: var(--area);
+  border-color: var(--area);
+}
+
+.pips__dot[data-state='extra'] {
+  opacity: 0.55;
+}
+
+.pips__count {
+  margin-left: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+/* Buttons */
+.btn {
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--color-panel-raised);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-tight);
+  cursor: pointer;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.btn:hover {
+  border-color: var(--color-accent);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  justify-self: start;
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn--primary:hover {
+  background: oklch(87% 0.14 78);
+}
+
+.btn--quiet {
+  justify-self: start;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-muted);
+  background: transparent;
+  border-color: var(--color-line);
+}
+
+.btn--quiet:hover {
+  color: var(--color-text);
+}
+
+.btn[data-armed='true'] {
+  color: var(--color-text);
+  background: oklch(38% 0.13 28);
+  border-color: var(--color-danger);
+}
+
+.restore:not(:empty) {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-tight);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Forms */
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.form__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-tight);
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+  opacity: 0.8;
+}
+
+.input:hover {
+  border-color: var(--color-muted);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.input--area {
+  resize: vertical;
+  min-height: 4.2rem;
+}
+
+/* Records: evidence entries, notes, past reviews */
+.record-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.record {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-panel-raised);
+  border-left: 3px solid var(--area);
+  border-radius: var(--radius-tight);
+}
+
+.record__date {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.record__body {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.record__line dt {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.record__line dd,
+.record__note {
+  max-width: var(--measure);
+  overflow-wrap: anywhere;
+}

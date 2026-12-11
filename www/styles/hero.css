@@ -1,0 +1,333 @@
+/* Forge — the Today banner, the week strip, and the moments that mark progress. */
+.today-view {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+  align-items: center;
+  padding: clamp(1.5rem, 1rem + 3vw, 3rem);
+  overflow: hidden;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-panel);
+  background:
+    radial-gradient(90% 140% at 100% 0%, oklch(62% 0.16 78 / 0.34), transparent 58%),
+    radial-gradient(70% 120% at 0% 100%, oklch(55% 0.13 300 / 0.26), transparent 60%),
+    linear-gradient(135deg, var(--color-panel-raised), var(--color-panel));
+  box-shadow: var(--shadow-panel), 0 30px 60px -40px oklch(81% 0.155 78 / 0.5);
+}
+
+/* A slow sweep of light across the banner, like a lamp passing over brushed metal. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, oklch(100% 0 0 / 0.06) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: hero-sheen 9s var(--ease-out-expo) 1s infinite;
+  pointer-events: none;
+}
+
+@keyframes hero-sheen {
+  0%, 60% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (min-width: 52rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+  }
+}
+
+.hero__words {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.hero__greeting {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.3rem + 3.6vw, 4rem);
+  font-weight: 700;
+  font-stretch: 87%;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.hero__detail {
+  max-width: 46ch;
+  font-size: var(--text-lead);
+  color: var(--color-muted);
+}
+
+.hero__standing {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+}
+
+.hero .gauge__dial {
+  width: min(100%, 13rem);
+}
+
+/* Level bar */
+.level-bar {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  max-width: 34rem;
+}
+
+.level-bar__track {
+  height: 0.6rem;
+  overflow: hidden;
+  background: oklch(100% 0 0 / 0.09);
+  border-radius: var(--radius-pill);
+}
+
+.level-bar__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, oklch(70% 0.17 55), var(--color-accent));
+  border-radius: inherit;
+  transform-origin: left;
+  transform: scaleX(var(--ratio, 0));
+  transition: transform 700ms var(--ease-out-expo);
+}
+
+.level-bar__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Week strip */
+.week {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+}
+
+.week__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.week__days {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.week__day {
+  display: grid;
+  gap: var(--space-1);
+  justify-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-muted);
+}
+
+.week__mark {
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.week__day[data-shown='true'] .week__mark {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 12px -2px var(--color-accent);
+}
+
+.week__day[data-today='true'] .week__mark {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.week__day[data-today='true'] {
+  color: var(--color-text);
+}
+
+.week__day[data-future='true'] .week__mark {
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+/* Something just logged: one short pulse so the action feels acknowledged. */
+.is-fresh {
+  animation: fresh-pulse 900ms var(--ease-out-expo);
+}
+
+.is-fresh .quest__done-mark {
+  display: inline-block;
+  animation: fresh-mark 600ms var(--ease-out-expo);
+}
+
+@keyframes fresh-pulse {
+  0% { box-shadow: 0 0 0 0 var(--area); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+
+@keyframes fresh-mark {
+  0% { transform: scale(0.2) rotate(-25deg); opacity: 0; }
+  60% { transform: scale(1.5) rotate(4deg); opacity: 1; }
+  100% { transform: none; }
+}
+
+/* Level up */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  background: oklch(10% 0.02 255 / 0.78);
+  animation: celebration-in 300ms var(--ease-out-expo);
+}
+
+.celebration__card {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+  width: min(100%, 26rem);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+  background:
+    radial-gradient(120% 90% at 50% 0%, oklch(62% 0.16 78 / 0.4), transparent 65%),
+    var(--color-panel-raised);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 0 70px -10px oklch(81% 0.155 78 / 0.7);
+  animation: celebration-card 600ms var(--ease-out-expo);
+}
+
+.celebration__card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--color-accent);
+  border-radius: inherit;
+  animation: celebration-ring 1100ms var(--ease-out-expo) forwards;
+  pointer-events: none;
+}
+
+.celebration__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.celebration__level {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 2rem + 8vw, 6rem);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.celebration__what {
+  font-size: var(--text-lead);
+}
+
+.celebration__rank {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+@keyframes celebration-in {
+  from { opacity: 0; }
+}
+
+@keyframes celebration-card {
+  from { opacity: 0; transform: translateY(24px) scale(0.92); }
+}
+
+@keyframes celebration-ring {
+  from { opacity: 0.9; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.35); }
+}
+
+/* Since you started */
+.totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--space-3);
+}
+
+.totals__item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--color-panel-raised);
+  border-radius: var(--radius-tight);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.totals__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-readout);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.totals__label {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.next-rank {
+  margin-top: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-accent);
+  color: var(--color-muted);
+}
+
+.next-rank strong {
+  color: var(--color-text);
+}
+
+.sync__account {
+  margin-bottom: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.sync__note {
+  margin-top: var(--space-4);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.switch__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  font-weight: 600;
+}

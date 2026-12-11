@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://riaqefigualtlwhobciw.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>Forge</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/views.css">
+  <link rel="stylesheet" href="styles/hero.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead__brand">
+      <p class="masthead__mark">Forge</p>
+      <p class="masthead__date" id="masthead-date"></p>
+      <p class="masthead__sync" id="sync-status" role="status"></p>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </header>
+  <div class="notice" id="notice" role="alert" hidden></div>
+  <main id="main" tabindex="-1"></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="celebration" id="celebration" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript">Forge needs JavaScript switched on to run.</p></noscript>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="src/config.js"></script>
+  <script src="src/core/constants.js"></script>
+  <script src="src/core/util.js"></script>
+  <script src="src/core/dates.js"></script>
+  <script src="src/core/levels.js"></script>
+  <script src="src/core/quests.js"></script>
+  <script src="src/core/settings.js"></script>
+  <script src="src/core/state.js"></script>
+  <script src="src/core/stats.js"></script>
+  <script src="src/core/encouragement.js"></script>
+  <script src="src/core/storage.js"></script>
+  <script src="src/ui/dom.js"></script>
+  <script src="src/ui/components.js"></script>
+  <script src="src/ui/sync.js"></script>
+  <script src="src/ui/cloud-store.js"></script>
+  <script src="src/ui/cloud.js"></script>
+  <script src="src/ui/files.js"></script>
+  <script src="src/ui/platform.js"></script>
+  <script src="src/ui/hero.js"></script>
+  <script src="src/ui/today.js"></script>
+  <script src="src/ui/evidence.js"></script>
+  <script src="src/ui/progress.js"></script>
+  <script src="src/ui/review.js"></script>
+  <script src="src/ui/setup-device.js"></script>
+  <script src="src/ui/setup-sync.js"></script>
+  <script src="src/ui/setup.js"></script>
+  <script src="src/ui/app.js"></script>
+</body>
+</html>

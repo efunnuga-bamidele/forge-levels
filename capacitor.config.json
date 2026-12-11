@@ -1,0 +1,19 @@
+{
+	"appId": "app.forgelevels.android",
+	"appName": "Forge Levels",
+	"webDir": "www",
+	"android": {
+		"backgroundColor": "#0d1017",
+		"allowMixedContent": false,
+		"webContentsDebuggingEnabled": false
+	},
+	"plugins": {
+		"LocalNotifications": {
+			"iconColor": "#F6B230",
+			"smallIcon": "ic_stat_forge"
+		},
+		"SystemBars": {
+			"style": "DARK"
+		}
+	}
+}
